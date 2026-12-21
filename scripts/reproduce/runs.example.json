@@ -1,0 +1,16 @@
+{
+  "wtag": {
+    "ProAssist": ["proassist_wtag_1", "proassist_wtag_2"],
+    "VideoLLM-online": ["videollm_online_wtag_1", "videollm_online_wtag_2"],
+    "JoyAI": ["joyai_wtag_1", "joyai_wtag_2"],
+    "Gemini Live": ["gemini_live_wtag_1"],
+    "Human instructor": ["human_wtag"]
+  },
+  "holoassist": {
+    "ProAssist": ["proassist_holoassist_1", "proassist_holoassist_2"],
+    "VideoLLM-online": ["videollm_online_holoassist_1", "videollm_online_holoassist_2"],
+    "JoyAI": ["joyai_holoassist_1", "joyai_holoassist_2"],
+    "Gemini Live": ["gemini_live_holoassist_1"],
+    "Human instructor": ["human_holoassist"]
+  }
+}

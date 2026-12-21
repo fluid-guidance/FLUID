@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use FLUID or FLUID-Bench, please cite the FLUID paper and the two source datasets (WTaG, HoloAssist)."
+title: "FLUID: Flexible, Evidence-Grounded Situated Task Guidance"
+type: software
+license: MIT
+url: "https://fluid-guidance.github.io/"
+authors:
+  - family-names: Zhao
+    given-names: Yunqi
+  - family-names: Peng
+    given-names: Run
+  - family-names: Dong
+    given-names: Ze
+  - family-names: Lu
+    given-names: Ryan
+  - family-names: Dai
+    given-names: Yinpei
+  - family-names: Chai
+    given-names: Joyce
+year: 2026
+preferred-citation:
+  type: article
+  title: "FLUID: Flexible, Evidence-Grounded Situated Task Guidance"
+  authors:
+    - family-names: Zhao
+      given-names: Yunqi
+    - family-names: Peng
+      given-names: Run
+    - family-names: Dong
+      given-names: Ze
+    - family-names: Lu
+      given-names: Ryan
+    - family-names: Dai
+      given-names: Yinpei
+    - family-names: Chai
+      given-names: Joyce
+  year: 2026
+  journal: "arXiv preprint arXiv:2611.26491"
+  url: "https://arxiv.org/abs/2611.26491"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.26491"

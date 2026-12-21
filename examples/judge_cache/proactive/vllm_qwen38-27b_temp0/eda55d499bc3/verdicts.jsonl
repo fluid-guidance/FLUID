@@ -1,0 +1,3 @@
+{"k": "9a1f084551fa978d0ae613c074ea21e48dce52ee417f570fc454faf900c3d8aa", "v": {"grade": 5, "reason": "preset example verdict (word overlap 1.00)"}, "ref": "now lay the pane into the frame", "cand": "Now lay the pane into the frame."}
+{"k": "530ac2e217b13c8da1c683f480f34e0ae7c609af1fb27912d44846e74f21bdcc", "v": {"grade": 2, "reason": "preset example verdict (word overlap 0.00)"}, "ref": "now lay the pane into the frame", "cand": "Good."}
+{"k": "568e441a53b285942f29b3402b995445851ca8a61fca3c2c835604a083f96266", "v": {"grade": 5, "reason": "preset example verdict (word overlap 1.00)"}, "ref": "now lay the pane into the frame", "cand": "Lay the pane into the frame next."}

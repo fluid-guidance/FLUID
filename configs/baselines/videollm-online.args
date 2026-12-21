@@ -1,0 +1,6 @@
+# VideoLLM-online 8B v1+, the paper's configuration (docs/baselines.md).
+--gt-history
+--speech
+--instruction-slot user
+--user-turn answer
+--backchannel stream

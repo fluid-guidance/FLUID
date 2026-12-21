@@ -1,0 +1,10 @@
+# Gemini Live, the paper's configuration (docs/baselines.md). Needs GEMINI_API_KEY; paid inference.
+--gt-history
+--gt-mode rebuild
+--retries 3
+--tpm-cap 90000
+--quota-backoff-s 30
+--quota-retries 200
+--reconnect-delay 10
+--budget-usd 16
+--resume-incomplete

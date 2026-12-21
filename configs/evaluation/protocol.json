@@ -1,0 +1,287 @@
+{
+ "judge_prompts_sha256": {
+  "OVERALL_JUDGE_SYSTEM": "ef10810842334b691ec97530ff402e970489fd24488903fbf8a621c34948d082",
+  "PROACTIVE_JUDGE_SYSTEM": "eda55d499bc33f425b2d853107c7272afc346b507f99b0bf8b57fb3ebe534c46",
+  "REACTIVE_JUDGE_SYSTEM": "d176420cd52662b42a54a6975f373049a788f3ac45560bb5918ae0cb4294ec8c"
+ },
+ "modules": {
+  "fluid.evaluation.judges.client": {
+   "constants": {
+    "JUDGE_BACKEND": "vllm",
+    "JUDGE_TEMPERATURE": 0,
+    "REGISTERED_JUDGE_MODEL": "Qwen3.8-27B",
+    "REGISTERED_JUDGE_TAG": "vllm_qwen38-27b_temp0"
+   },
+   "role": "judge model and sampling"
+  },
+  "fluid.evaluation.judges.context": {
+   "constants": {
+    "EMPTY_CANDIDATE_CONTEXT": "(nothing yet)",
+    "EMPTY_REFERENCE_CONTEXT": "(nothing earlier)",
+    "HISTORY_MAX_LINES": 16,
+    "HISTORY_WINDOW_S": 120.0,
+    "SPEAKER": {
+     "instructor": "Instructor",
+     "user": "User"
+    },
+    "TOL": 1e-06
+   },
+   "role": "judge context sizes"
+  },
+  "fluid.evaluation.matching.intervention_matching": {
+   "constants": {
+    "CREDIT": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.75,
+     "5": 1.0,
+     "ungraded": 0.0
+    },
+    "GEOMETRY_KEYS": [
+     "rank",
+     "M",
+     "c",
+     "lo"
+    ],
+    "HARMFUL_GRADE": 1,
+    "MATCH_GRADE": 4,
+    "MATCH_POLICIES": [
+     "NECESSARY",
+     "OPTIONAL"
+    ],
+    "MAX_PAIRS_DEFAULT": 200,
+    "METRIC_POLICY": "NECESSARY",
+    "PARTIAL_GRADE": 3,
+    "SIDES": [
+     "reactive",
+     "proactive"
+    ]
+   },
+   "role": "intervention matching"
+  },
+  "fluid.evaluation.matching.reference_matching": {
+   "constants": {
+    "BIG": 1000000.0,
+    "COS_CORRECT": 0.5,
+    "MODEL": "sentence-transformers/all-mpnet-base-v2",
+    "TIME_POWER": 1.5,
+    "TIME_WEIGHT": 0.3,
+    "W_EARLY": 6.0,
+    "W_LATE": 3.0
+   },
+   "role": "reference matching of Similarity F1"
+  },
+  "fluid.evaluation.metrics.intervention_correctness": {
+   "constants": {
+    "HARMFUL_GRADE": 1,
+    "LOW_SUPPORT_TYPE_N": 20,
+    "MATCH_GRADE": 4,
+    "METRIC_POLICY": "NECESSARY",
+    "PARTIAL_GRADE": 3,
+    "SIDES": [
+     "reactive",
+     "proactive"
+    ]
+   },
+   "role": "intervention outcomes"
+  },
+  "fluid.evaluation.metrics.llm_judged_f1": {
+   "constants": {
+    "TOP_K": 4
+   },
+   "role": "LLM-Judged F1"
+  },
+  "fluid.evaluation.metrics.timely_correctness": {
+   "constants": {
+    "LAMBDA_EARLY": 0.7,
+    "LATE_DECAY_EXPONENT": 0.5
+   },
+   "role": "timing score of Timely Correctness"
+  },
+  "fluid.evaluation.paths": {
+   "constants": {
+    "PROTOCOL_VERSION": "1.0"
+   },
+   "role": "protocol version"
+  },
+  "fluid.evaluation.pipeline.predictions": {
+   "constants": {
+    "PLAYBACK_DRAIN_S": 3600.0,
+    "PROVENANCE_FIELDS": [
+     "history_cutoff_t",
+     "t_decided",
+     "gt_last_uid",
+     "gt_last_release_t",
+     "gt_hist_t1_max"
+    ]
+   },
+   "role": "prediction validation tolerances"
+  },
+  "fluid.evaluation.protocol.history_release": {
+   "constants": {
+    "EPS": 1e-09,
+    "MERGE_LIST": {
+     "T35": [
+      "T35_R0011",
+      "T35_R0012"
+     ],
+     "T40": [
+      "T40_R0026",
+      "T40_R0027"
+     ],
+     "T55b": [
+      "T55b_R0031",
+      "T55b_RH0000"
+     ]
+    },
+    "PROTOCOL_VERSION": "gt-release/2",
+    "RELEASE_LAW": "deadline",
+    "SCORED_POLICIES": [
+     "NECESSARY",
+     "OPTIONAL"
+    ],
+    "WINDOW_SOURCES": [
+     "USER_UTTERANCE",
+     "USER_ACTION_STATE",
+     "MIXED"
+    ]
+   },
+   "role": "teacher-forced history release"
+  },
+  "fluid.evaluation.protocol.intervention_events": {
+   "constants": {
+    "ANCHOR_TOL": 0.06,
+    "CONTRACT": {
+     "license_policies": [
+      "NECESSARY",
+      "OPTIONAL"
+     ],
+     "main_policy": "NECESSARY",
+     "matching_policies": [
+      "NECESSARY",
+      "OPTIONAL"
+     ],
+     "merge_list": {
+      "T35": [
+       "T35_R0011",
+       "T35_R0012"
+      ],
+      "T40": [
+       "T40_R0026",
+       "T40_R0027"
+      ],
+      "T55b": [
+       "T55b_R0031",
+       "T55b_RH0000"
+      ]
+     },
+     "metric_policy": "NECESSARY",
+     "never": [
+      "NONE_FOUND",
+      "INSTRUCTOR_SELF"
+     ],
+     "never_matched_policies": [
+      "EXCLUDED",
+      "UNCLEAR"
+     ],
+     "proactive_sources": [
+      "USER_ACTION_STATE"
+     ],
+     "reactive_sources": [
+      "USER_UTTERANCE",
+      "MIXED"
+     ],
+     "spec": "docs/evaluation.md",
+     "unit": "one trigger row = one event; MERGE_LIST groups = one event"
+    },
+    "EVENTS_DIRNAME": "evidence_events",
+    "MERGE_LIST": {
+     "T35": [
+      "T35_R0011",
+      "T35_R0012"
+     ],
+     "T40": [
+      "T40_R0026",
+      "T40_R0027"
+     ],
+     "T55b": [
+      "T55b_R0031",
+      "T55b_RH0000"
+     ]
+    },
+    "PROACTIVE_SOURCES": [
+     "USER_ACTION_STATE"
+    ],
+    "REACTIVE_SOURCES": [
+     "USER_UTTERANCE",
+     "MIXED"
+    ],
+    "RELEASE_DIRNAME": "release_tables",
+    "SCHEMA_VERSION": "evidence-events/3",
+    "SCORED_POLICIES": [
+     "NECESSARY",
+     "OPTIONAL"
+    ],
+    "TOL": 1e-06,
+    "TYPE_PRIORITY": [
+     "ERROR",
+     "VISIBILITY",
+     "UNCLEAR_STATE",
+     "STUCK",
+     "STEP_DONE",
+     "RECOVERY",
+     "PROGRESS_OK",
+     "USER_QUERY",
+     "USER_REPORT",
+     "DIALOG_OTHER"
+    ],
+    "USER_DIRNAME": "user_timeline"
+   },
+   "role": "intervention events and their windows"
+  },
+  "fluid.evaluation.protocol.realtime_clock": {
+   "constants": {
+    "TIME_MODEL": "measured-rt/1",
+    "TRACE_FIELDS": [
+     "t_asr_avail",
+     "t_input_avail",
+     "t_infer_start",
+     "t_perception_done",
+     "t_gen_start",
+     "t_decision",
+     "t_first_token",
+     "t_text_ready",
+     "t_tts_start",
+     "t_audio_ready",
+     "t_audible",
+     "t_end"
+    ]
+   },
+   "role": "measured real-time clock"
+  },
+  "fluid.evaluation.statistics": {
+   "constants": {
+    "KIND": {
+     "intervention_precision": "rate",
+     "llm_judged_f1": "f1",
+     "proactive_correct": "rate",
+     "proactive_timely_correctness": "rate",
+     "reactive_correct": "rate",
+     "reactive_timely_correctness": "rate",
+     "response_latency": "median",
+     "similarity_f1": "f1",
+     "speech_overlap_ratio": "rate"
+    },
+    "LOWER_IS_BETTER": [
+     "response_latency",
+     "speech_overlap_ratio"
+    ],
+    "N_BOOT": 10000,
+    "SEED": 20260918
+   },
+   "role": "session-cluster bootstrap and paired comparisons"
+  }
+ },
+ "schema": "fluid-eval-config/1"
+}

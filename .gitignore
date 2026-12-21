@@ -1,0 +1,44 @@
+# data, run products, caches, logs: never tracked
+*.jsonl
+!/examples/predictions/*.jsonl
+!/examples/judge_cache/**/*.jsonl
+*.mp4
+*.wav
+*.mp3
+*.flac
+*.npz
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+*.log
+.env
+/baseline_outputs/
+/predictions/
+/tts_cache/
+/results/
+/data/
+*.endpoint
+*.endpoint.hw
+*.endpoint.cpu
+/FLUID-Bench/
+/contracts/
+/frames/
+/paper_out/
+
+# python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.mypy_cache/
+
+# editors / OS
+.DS_Store
+.vscode/
+.idea/

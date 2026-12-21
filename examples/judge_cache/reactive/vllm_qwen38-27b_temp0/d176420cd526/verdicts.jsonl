@@ -1,0 +1,3 @@
+{"k": "65fdb76da90b445ef4b43793318ff8f4e39334bc86200dfdaab0e032c4592fe9", "v": {"grade": 5, "reason": "preset example verdict (word overlap 0.75)"}, "ref": "screw the hook into the back of the frame", "cand": "The hook goes on the back of the frame."}
+{"k": "b83eccdd335838e8b778a58ea51c30272b0925b7e18324cca1f47f808d300df2", "v": {"grade": 5, "reason": "preset example verdict (word overlap 1.00)"}, "ref": "good", "cand": "Good."}
+{"k": "608b8692e8fd1078c2ae510f5e195f2c23c098d4e8f6a9dee5b07ee64aec5500", "v": {"grade": 5, "reason": "preset example verdict (word overlap 0.75)"}, "ref": "screw the hook into the back of the frame", "cand": "Screw the hook into the back."}

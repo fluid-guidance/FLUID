@@ -1,0 +1,4 @@
+# ProAssist 8B, the paper's configuration (docs/baselines.md). One argument group per line.
+--gt-history
+--speech
+--threshold 0.2

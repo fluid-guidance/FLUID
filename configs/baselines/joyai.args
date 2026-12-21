@@ -1,0 +1,4 @@
+# JoyAI-VL-Interaction reconstruction driver, the paper's configuration (docs/baselines.md).
+# The vLLM server of the model is given by JOYAI_VLLM_URL (scripts/serve_vllm.sh joyai).
+--gt-history
+--speech

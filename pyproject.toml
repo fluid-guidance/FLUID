@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fluid-bench"
+version = "1.0.0"
+description = "Evaluation framework and baselines of FLUID: Flexible, Evidence-Grounded Situated Task Guidance"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "LICENSES/Apache-2.0.txt", "THIRD_PARTY_NOTICES.md"]
+authors = [
+  { name = "Yunqi Zhao" }, { name = "Run Peng" }, { name = "Ze Dong" },
+  { name = "Ryan Lu" }, { name = "Yinpei Dai" }, { name = "Joyce Chai" },
+]
+dependencies = [
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# downloading FLUID-Bench from the Hugging Face Hub (the media build needs only ffmpeg)
+data = ["huggingface_hub>=0.23"]
+# Similarity F1 and LLM-Judged F1 (sentence embeddings, assignment); the other metrics need numpy only
+eval = ["scipy>=1.11", "sentence-transformers>=2.7", "torch>=2.1"]
+# the Correctness-by-type figure of scripts/reproduce
+figures = ["matplotlib>=3.8"]
+# baseline inputs: frame caches (PyAV, Pillow), streaming ASR (Nemotron through transformers), TTS server (Kokoro-82M)
+inputs = ["av>=12", "pillow>=10"]
+asr = ["torch>=2.1", "transformers>=5.13", "soundfile>=0.12", "librosa>=0.10", "silero-vad>=5.1"]
+tts = ["torch>=2.1", "soundfile>=0.12", "kokoro>=0.9"]
+# baseline drivers (each also needs its third-party checkout and weights; docs/baselines.md)
+proassist = ["torch>=2.1", "transformers>=4.40", "peft>=0.10", "av>=12", "pillow>=10"]
+videollm = ["torch>=2.1", "transformers>=4.40", "peft>=0.10", "av>=12", "pillow>=10"]
+joyai = [ "pillow>=10"]
+gemini = ["google-genai>=2.3.0", "faster-whisper>=1.1", "pillow>=10"]
+dev = ["pillow>=10", "pytest>=8", "ruff>=0.5", "scipy>=1.11"]
+
+[project.urls]
+Homepage = "https://fluid-guidance.github.io/"
+Paper = "https://arxiv.org/abs/2611.26491"
+Repository = "https://github.com/fluid-guidance/FLUID"
+
+[project.scripts]
+fluid = "fluid.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+# correctness only (syntax errors, undefined names, unused imports); style is not linted
+select = ["E9", "F"]
